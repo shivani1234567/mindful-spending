@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mindful Spending</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>💰 Mindful Spending</h1>
+  <div class="month-nav">
+    <button id="prevMonthBtn" title="Previous month">◀</button>
+    <select id="monthSelect"></select>
+    <button id="nextMonthBtn" title="Go to / create next month">▶</button>
+  </div>
+</header>
+
+<main id="app">
+  <section id="reminders" class="card reminders"></section>
+
+  <section class="card">
+    <h2>This Month's Net Income</h2>
+    <div class="income-row">
+      <span class="rupee">₹</span>
+      <input type="number" id="incomeInput" placeholder="e.g. 126000" min="0">
+      <button id="saveIncomeBtn">Save</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-header">
+      <h2>Fixed Expenses</h2>
+      <button id="settingsBtn" class="ghost">⚙ Edit Categories</button>
+    </div>
+    <div id="categoriesContainer"></div>
+  </section>
+
+  <section class="card">
+    <div class="section-header">
+      <h2>Discretionary Spending</h2>
+      <button id="discretionarySettingsBtn" class="ghost">⚙ Edit Budget Split</button>
+    </div>
+    <p class="hint">Your leftover income, divided into category budgets so you know exactly when to stop.</p>
+    <div id="discretionarySummary"></div>
+    <div id="discretionaryCategories"></div>
+    <form id="expenseForm" class="expense-form">
+      <select id="expenseCategory"></select>
+      <input type="text" id="expenseDesc" placeholder="What did you spend on?" required>
+      <input type="number" id="expenseAmount" placeholder="Amount" required min="0">
+      <button type="submit">Add</button>
+    </form>
+    <ul id="expenseList" class="expense-list"></ul>
+  </section>
+
+  <section class="card">
+    <h2>SIP Lumpsum Suggestion</h2>
+    <div id="lumpsumBox"></div>
+  </section>
+</main>
+
+<div id="settingsModal" class="modal hidden">
+  <div class="modal-content">
+    <div class="section-header">
+      <h2>Edit Categories</h2>
+      <button id="closeSettingsBtn" class="ghost">✕</button>
+    </div>
+    <p class="hint">These are your fixed category templates. Edits apply to future months automatically; use "Apply to Current Month" to sync changes into the month you're viewing now.</p>
+    <div id="templateEditor"></div>
+    <button id="addCategoryBtn" class="ghost">+ Add Category</button>
+    <div class="modal-actions">
+      <button id="applyTemplateBtn" class="primary">Apply to Current Month</button>
+    </div>
+  </div>
+</div>
+
+<div id="discretionaryModal" class="modal hidden">
+  <div class="modal-content">
+    <div class="section-header">
+      <h2>Edit Discretionary Budget Split</h2>
+      <button id="closeDiscretionaryBtn" class="ghost">✕</button>
+    </div>
+    <p class="hint">Split your leftover money (income − fixed expenses) across categories like Groceries, Travel, Party/Eating Out. Percentages should add up to 100%.</p>
+    <div id="discretionaryTemplateEditor"></div>
+    <button id="addDiscretionaryCategoryBtn" class="ghost">+ Add Category</button>
+    <div id="discretionaryPercentTotal" class="hint"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
