@@ -42,6 +42,17 @@ body {
   margin: 0;
 }
 
+.streak-badge {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--orange);
+  background: var(--orange-bg);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.streak-badge:empty { display: none; }
+
 .month-nav {
   display: flex;
   align-items: center;

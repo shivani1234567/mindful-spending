@@ -106,8 +106,20 @@ function loadData() {
   };
 }
 
-function saveData() {
+function saveData(countAsActivity = true) {
+  if (countAsActivity) updateStreak();
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+// Budge-style streak: any real action (not just opening the app) keeps it alive.
+// Missing a day never costs you anything beyond a quiet reset to day 1 — no guilt.
+function updateStreak() {
+  if (!state.streak) state.streak = { count: 0, lastActiveDate: null };
+  const todayStr = new Date().toISOString().slice(0, 10);
+  if (state.streak.lastActiveDate === todayStr) return;
+  const yesterdayStr = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  state.streak.count = state.streak.lastActiveDate === yesterdayStr ? state.streak.count + 1 : 1;
+  state.streak.lastActiveDate = todayStr;
 }
 
 let state = loadData();
@@ -153,7 +165,7 @@ if (!state.discretionaryTemplate.some((c) => c.id === 'fruits-veg')) {
   state.discretionaryTemplate.splice(groceriesIndex + 1, 0, { id: 'fruits-veg', name: 'Fruits & Vegetables', percent: 13 });
 }
 
-saveData();
+saveData(false);
 
 function getCurrentMonthRecord() {
   if (!state.months[state.currentMonth]) {
@@ -204,12 +216,18 @@ const el = (id) => document.getElementById(id);
 
 function render() {
   const month = getCurrentMonthRecord();
+  renderStreak();
   renderMonthSelector();
   renderIncome(month);
   renderReminders(month);
   renderCategories(month);
   renderDiscretionary(month);
   renderLumpsum(month);
+}
+
+function renderStreak() {
+  const streak = state.streak;
+  el('streakBadge').textContent = streak && streak.count > 0 ? `🔥 ${streak.count}-day streak` : '';
 }
 
 function renderMonthSelector() {
